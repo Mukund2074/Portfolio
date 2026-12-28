@@ -86,6 +86,18 @@ export const PROJECTS = [
     shots: shots('trip-planner', ['Trip dashboard', 'Members', 'Expenses and settlements', 'Checklist']),
   },
   {
+    id: 'dink', name: 'DINK PICKLEBALL', cat: '3D', to: 'https://dink-pickleball.netlify.app/', img: '/shots/dink/1.jpg',
+    sub: 'Coin toss, fair teams and live scoring for our office pickleball games (screenshots use sample names)',
+    about: 'A free-time project that solved a real argument at work: who plays next, with whom, and what the score is.',
+    story: ["Our team plays pickleball, and picking sides took longer than it should. Dink settles it: add the players, flip the coin and get a random two against two. Nobody sits out twice until everyone has played.", "During the game the scoreboard counts points with the serving side shown and the win-by-two rule applied. Finished matches go into a history and a points table, so bragging rights are on record. A spinning 3D pair of paddles greets you on the way in."],
+    sections: [
+      { title: 'Match making', items: ['Coin toss that decides first serve', 'Fair random 2v2 teams with a play rotation', 'Add, pause or remove players'] },
+      { title: 'Scoring', items: ['Live scoreboard to 7, 11, 15 or 21', 'Match history and points table', 'Admin login guarding every change'] },
+    ],
+    stack: ['JavaScript', 'TypeScript', 'Three.js', 'Vite', 'PostgreSQL (Neon)', 'Netlify Functions'],
+    shots: shots('dink', ['Home with 3D paddles', 'Players and coin toss', 'Live scoreboard', 'Match history']),
+  },
+  {
     id: 'strumtrack', name: 'STRUMTRACK', cat: '3D', to: 'https://strumtrackk.netlify.app/landing', guitar: '/models/guitar.glb', img: '/assets/imgs/strumtrack.jpg',
     sub: 'Interactive 3D guitar learning studio and practice tracker',
     about: 'A guitar studio in the browser: a playable 3D instrument you can hear, joined to practice tracking that shows real progress.',

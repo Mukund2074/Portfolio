@@ -609,6 +609,7 @@ export default function Portfolio({ ProjectRef }) {
                       <div className="pf-mobile-title">{item.name}</div>
                       <p className="pf-mobile-sub">{item.sub}</p>
                       <Link className="pf-mobile-btn" style={{ marginRight: 8 }} to={`/project/${item.id}`}>Details</Link>
+                      {item.to && (
                       <a
                         className="pf-mobile-btn"
                         href={item.to}
@@ -617,6 +618,7 @@ export default function Portfolio({ ProjectRef }) {
                       >
                         Visit Project →
                       </a>
+                      )}
                     </div>
                   )}
                 </div>
@@ -659,6 +661,7 @@ export default function Portfolio({ ProjectRef }) {
                 </p>
                 <ul className="pf-points">{spotlight.sections[0].items.map(t => <li key={t}>{t}</li>)}</ul>
                 <Link className="pf-sp-btn" style={{ marginBottom: 8 }} to={`/project/${spotlight.id}`}>View details →</Link>
+                {spotlight.to && (
                 <a
                   className="pf-sp-btn"
                   href={spotlight.to}
@@ -667,6 +670,7 @@ export default function Portfolio({ ProjectRef }) {
                 >
                   Visit Project →
                 </a>
+                )}
               </div>
             </div>
           </div>

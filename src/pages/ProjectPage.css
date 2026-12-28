@@ -9,6 +9,7 @@
 .pj a.pj-visit { display: inline-block; background: #7850b4; color: #fff; border-radius: 100px; padding: 9px 22px; text-decoration: none; font-weight: 600; }
 .pj model-viewer { width: 100%; height: 420px; background: linear-gradient(#cfe0ea, #eef4ec); border-radius: 18px; }
 .pj-story { font-size: 16px; line-height: 1.8; max-width: 780px; margin: 0 0 14px; }
+.pj-guitar { height: 460px; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #5a3720, #1d110b); cursor: grab; }
 .pj-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .pj-shots button { border: 1px solid rgba(120,80,180,.2); background: #fff; border-radius: 12px; padding: 0 0 8px; overflow: hidden; cursor: zoom-in; font-size: 12px; color: #6c757d; }
 .pj-shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; margin-bottom: 8px; }

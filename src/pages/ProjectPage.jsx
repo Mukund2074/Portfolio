@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Lightbox from '../components/Lightbox';
 import { PROJECTS } from '../projects';
 import './ProjectPage.css';
+
+const Guitar = lazy(() => import('../components/Guitar'));
 
 function Model({ src, name }) {
   const [ready, setReady] = useState(false);
@@ -29,10 +31,12 @@ export default function ProjectPage() {
       <p className="pj-cat">{p.cat}</p>
       <h1>{p.name}</h1>
       <p className="pj-sub">{p.sub}</p>
-      <a className="pj-visit" href={p.to} target="_blank" rel="noopener noreferrer">{p.model ? 'Play the live web demo →' : 'Visit project →'}</a>
+      {p.to && <a className="pj-visit" href={p.to} target="_blank" rel="noopener noreferrer">{p.model ? 'Play the live web demo →' : 'Visit project →'}</a>}
       <p className="pj-about">{p.about}</p>
 
       {p.model && <section><h2>Meet him in 3D</h2><p>Drag to turn him around, scroll to zoom. The desktop app adds his fur and animation.</p><Model src={p.model} name={p.name} /></section>}
+
+      {p.guitar && <section><h2>Play the guitar</h2><p>Click once to switch on sound, then sweep across the strings. Drag to turn it around.</p><Suspense fallback={<p>Loading the 3D guitar…</p>}><Guitar src={p.guitar} /></Suspense></section>}
 
       {p.shots.length > 0 && (
         <section>

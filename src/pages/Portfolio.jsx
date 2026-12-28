@@ -1,33 +1,7 @@
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import GradientTabs from '../components/GradientTabs';
-
-const PROJECTS = [
-  {
-    name: 'PLAYOO',
-    sub: 'Self-learned Next.js fullstack — gaming lounge booking + stores listing',
-    to: 'https://playoo.vercel.app/',
-    img: 'assets/imgs/playoo-preview.png',
-    cat: 'Next.js',
-  },
-  {
-    name: 'BAHLOU (FIIND)',
-    sub: 'Xmatiq-built Next.js frontend — salon booking marketplace (search + categories)',
-    to: 'https://mp-dev.fiind.app/',
-    img: 'https://mp-dev.fiind.app/_next/static/media/banner.e8172494.png',
-    cat: 'Next.js',
-  },
-  { name: 'BLAZEBOX', sub: 'Video Streaming Platform', to: 'https://blazebox.netlify.app/', img: 'assets/imgs/blazebox.png', cat: 'Next.js' },
-  { name: 'SMART PARKING SYSTEM', sub: 'Full Stack IoT Project', to: 'https://sps-user.netlify.app/', img: '/assets/imgs/spsuser.png', cat: 'IoT' },
-  { name: 'SPS ADMIN PANEL', sub: 'Full Stack IoT — Admin Side', to: 'https://sps-admin-panel.netlify.app', img: '/assets/imgs/spsadmin.png', cat: 'IoT' },
-  { name: 'ANIMATION PORTFOLIO', sub: 'Portfolio with Animations', to: 'https://pratik-mehta-portfolio.netlify.app/', img: '/assets/imgs/Portfolio-Pratik.png', cat: 'Portfolio' },
-  { name: 'GAME CENTER', sub: 'Mini Games built in JS', to: 'https://game-center-by-mukund.netlify.app/', img: 'assets/imgs/gamecenter.png', cat: 'React' },
-  { name: 'TODO WEB PROJECT', sub: 'React Hooks + Tailwind CSS', to: 'https://todobymuku.netlify.app/', img: 'assets/imgs/todo.png', cat: 'React' },
-  { name: 'DAILYBURST', sub: 'Live News API Project', to: 'https://dailyburstnews.netlify.app/', img: 'assets/imgs/dailyburst.png', cat: 'React' },
-  { name: 'DAILYBURST APP', sub: 'React Native News App', to: 'https://github.com/Mukund2074/dailyburstApp', img: 'https://img.freepik.com/free-vector/modern-coming-soon-poster-with-stay-tuned-message_1017-39310.jpg', cat: 'React Native' },
-  { name: 'PORTFOLIO TEMPLATE', sub: 'Self-made Design', to: 'https://portfoliotemplatemuku.netlify.app/', img: 'https://static.vecteezy.com/system/resources/previews/004/467/266/non_2x/portfolio-sketch-neon-icon-simple-thin-line-outline-of-education-icons-for-ui-and-ux-website-or-mobile-application-isolated-on-brick-wall-vector.jpg', cat: 'Portfolio' },
-  { name: 'ASTUTE INFOSOL ADMIN', sub: 'React JS Admin Panel', to: '#', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXlCUnNO6Xap2bDv6UKzGJtPNvsZdyGLYtEA&s', cat: 'React' },
-  { name: 'CANNY CASTER', sub: 'Tailwind + React at Astute', to: '#', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXlCUnNO6Xap2bDv6UKzGJtPNvsZdyGLYtEA&s', cat: 'React' },
-];
+import { PROJECTS } from '../projects';
 
 const CATS = ['All', ...new Set(PROJECTS.map(p => p.cat))];
 
@@ -109,14 +83,14 @@ const CSS = `
     display: grid;
     grid-template-columns: 1fr 390px;
     gap: 64px;
-    min-height: 520px;
+    min-height: 640px;
   }
 
   /* List */
   .pf-list {
     display: flex;
     flex-direction: column;
-    max-height: 520px; /* match spotlight height */
+    max-height: 640px; /* match spotlight height */
     overflow: auto;
     padding-right: 10px; /* space for scrollbar */
     scrollbar-width: thin;
@@ -300,7 +274,7 @@ const CSS = `
   .pf-spotlight {
     position: sticky;
     top: 60px;
-    height: 520px;
+    height: 640px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -461,6 +435,10 @@ const CSS = `
     pointer-events: none;
   }
 
+  .pf-points { text-align: left; font-size: 12px; line-height: 1.55; color: #4a3570; margin: 0 0 16px; padding-left: 18px; z-index: 1; }
+  .pf-points li { margin-bottom: 3px; }
+
+
   /* Marquee */
   .pf-marquee {
     margin-top: 60px;
@@ -531,6 +509,7 @@ export default function Portfolio({ ProjectRef }) {
   const [lit, setLit] = useState(0);
   const [spotlight, setSpotlight] = useState(PROJECTS[0]);
   const [animating, setAnimating] = useState(false);
+  const navigate = useNavigate();
   const [selectedItem, setSelectedItem] = useState(PROJECTS[0]);
 
   const filtered = activeFilter === 'All'
@@ -601,7 +580,7 @@ export default function Portfolio({ ProjectRef }) {
                   className={`pf-item${lit === i ? ' lit' : ''}`}
                   style={{ animationDelay: `${i * 45}ms` }}
                   onMouseEnter={() => handleHover(item, i)}
-                  onClick={() => handleSelect(item, i)}
+                  onClick={() => (window.matchMedia('(max-width: 860px)').matches ? handleSelect(item, i) : navigate(`/project/${item.id}`))}
                 >
                   <span className="pf-item-idx">0{i + 1 > 9 ? '' : '0'}{i + 1 > 9 ? i + 1 : i + 1}</span>
                   <img
@@ -629,8 +608,9 @@ export default function Portfolio({ ProjectRef }) {
                       />
                       <div className="pf-mobile-title">{item.name}</div>
                       <p className="pf-mobile-sub">{item.sub}</p>
+                      <Link className="pf-mobile-btn" style={{ marginRight: 8 }} to={`/project/${item.id}`}>Details</Link>
                       <a
-                        className={`pf-mobile-btn${item.to === '#' ? ' disabled' : ''}`}
+                        className="pf-mobile-btn"
                         href={item.to}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -677,8 +657,10 @@ export default function Portfolio({ ProjectRef }) {
                 >
                   {spotlight.sub}
                 </p>
+                <ul className="pf-points">{spotlight.sections[0].items.map(t => <li key={t}>{t}</li>)}</ul>
+                <Link className="pf-sp-btn" style={{ marginBottom: 8 }} to={`/project/${spotlight.id}`}>View details →</Link>
                 <a
-                  className={`pf-sp-btn${spotlight.to === '#' ? ' disabled' : ''}`}
+                  className="pf-sp-btn"
                   href={spotlight.to}
                   target="_blank"
                   rel="noopener noreferrer"

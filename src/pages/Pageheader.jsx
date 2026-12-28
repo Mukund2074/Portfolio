@@ -11,7 +11,7 @@ export default function Pageheader({ HomeRef }) {
         </h1>
         <p className="header-subtitle">PROJECT MANAGER & FULL STACK ENGINEER</p>
 
-        <p className="btn btn-primary">MERN Stack · API & IoT · React · Node · NextJS</p>
+        <p className="btn btn-primary">Full Stack · Payments & IoT · React · Node · Python · Rust</p>
       </div>
     </header>
     </div>

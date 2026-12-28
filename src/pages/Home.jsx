@@ -44,8 +44,8 @@ export default function Home() {
     <React.Fragment>
       <Helmet>
         <title>Mukund Hadiya Portfolio</title>
-        <meta name="description" content="Mukund Hadiya – Project Manager & Full Stack Engineer at Xmatiq Technologies. MERN Stack, API & IoT. 3+ years experience." />
-        <meta name="keywords" content="Mukund Hadiya, Portfolio, MERN Stack Developer , NEXT JS , IOT , REACT NATIVE" />
+        <meta name="description" content="Mukund Hadiya – Project Manager & Full Stack Engineer at Xmatiq Technologies. React, Node.js, Python, payments, IoT, Rust and DevOps. 3+ years experience." />
+        <meta name="keywords" content="Mukund Hadiya, Portfolio, Full Stack Engineer, Project Manager, React, Next.js, Node.js, Python, Rust, IoT, DevOps" />
         <meta name="author" content="Mukund Hadiya" />
         <link rel="canonical" href="https://mukundhadiya.netlify.app" />
       </Helmet>

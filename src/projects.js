@@ -98,6 +98,18 @@ export const PROJECTS = [
     shots: shots('dink', ['Home with 3D paddles', 'Players and coin toss', 'Live scoreboard', 'Match history']),
   },
   {
+    id: 'ride-my-portfolio', name: 'RIDE MY PORTFOLIO', cat: '3D', to: 'https://ride-mukund-portfolio.netlify.app/', img: '/shots/ride-my-portfolio/1.jpg',
+    sub: 'A 3D open world where a panda on a motorbike rides between my projects',
+    about: 'A portfolio you play instead of scroll: a tiny planet with roads, traffic and a Tower Bridge replica, where every house is one of my projects.',
+    story: ["A list of links is easy to skim and forget. Here the visitor rides a motorbike around a small planet, follows an arrow to a house and opens the project behind it.", "The world is built in code with Three.js. Roads are laid out afresh on every visit, cars and pedestrians stop at signals, and day, night and rain change the mood. It works with a keyboard or with pedals and arrows on a phone."],
+    sections: [
+      { title: 'The world', items: ['Highways, streets, signals, zebra crossings and speed bumps', 'Tower Bridge replica over a river with boats, and office towers', 'Day and night cycle, rain, animals and birds'] },
+      { title: 'The ride', items: ['Drifting, tyre marks, dust, engine and horn sounds', 'Street view and a planet map to jump between projects', 'Keyboard and touch controls'] },
+    ],
+    stack: ['JavaScript', 'Three.js', 'WebGL', 'Web Audio', 'Vite'],
+    shots: shots('ride-my-portfolio', ['Tower Bridge at night', 'Traffic and zebra crossings', 'Street view', 'Planet map']),
+  },
+  {
     id: 'strumtrack', name: 'STRUMTRACK', cat: '3D', to: 'https://strumtrackk.netlify.app/landing', guitar: '/models/guitar.glb', img: '/assets/imgs/strumtrack.jpg',
     sub: 'Interactive 3D guitar learning studio and practice tracker',
     about: 'A guitar studio in the browser: a playable 3D instrument you can hear, joined to practice tracking that shows real progress.',
